@@ -27,6 +27,10 @@ fn main() {
         println!("cargo:rustc-link-search=./thirdparty/vlc/lib/win-x64");
     } else if target.contains("linux") && target.contains("x86_64") {
         println!("cargo:rustc-link-search=./thirdparty/vlc/lib/linux-x64");
+    } else if target.contains("apple") {
+        println!("cargo:rustc-link-search=./thirdparty/vlc/lib/macos-universal");
+    } else {
+        panic!("Unsupported target platform: {}", target);
     }
 
     println!("cargo:rustc-link-lib=vlc");
